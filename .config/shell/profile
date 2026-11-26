@@ -7,6 +7,11 @@ typeset -U path
 path=(${(f)"$(find -L ~/.local/bin -type d 2>/dev/null)"} ~/.cargo/bin ~/go/bin ${KREW_ROOT:-$HOME/.krew}/bin $path)
 export PATH
 
+# Non-login shells (e.g. herdr over a notty SSH session) never read /etc/profile, so LANG stays unset.
+if [[ -z "$LANG" && -r /etc/locale.conf ]]; then
+    set -a; . /etc/locale.conf; set +a
+fi
+
 # Default programs:
 export EDITOR="nvim"
 export VISUAL="nvim"

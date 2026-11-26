@@ -65,6 +65,6 @@ PROMPT='%{%F{40}%}%n%{%F{40}%}@%{%F{40}%}%m%f:%{%F{33}%}%~%f %f$ '
 # Using git status:
 PROMPT='%{%F{40}%}%n%{%F{40}%}@%{%F{40}%}%m%f:%{%F{33}%}%~%f ${GITSTATUS_PROMPT} %f$ '
 # kube-ps1 prompt
-PROMPT='$(kube_ps1)'$PROMPT
+(( $+functions[kube_ps1] )) && PROMPT='$(kube_ps1)'$PROMPT
 # show time in right promp
 RPROMPT='[%D{%H:%M:%S}]'$RPROMPT
