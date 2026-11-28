@@ -507,6 +507,9 @@ nnoremap s :shell<cr>
 " Display sorting dialog
 nnoremap S :sort<cr>
 
+" Command list; replaces backward search (use / and N instead)
+nnoremap ? :help vifm-commands<cr>
+
 " Toggle visibility of preview window
 nnoremap w :view<cr>
 vnoremap w :view<cr>gv
