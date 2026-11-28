@@ -567,6 +567,8 @@ endif
 nnoremap I cw<c-a>
 nnoremap cc cw<c-u>
 nnoremap A cw
+" Shadows rl (put relative symlinks); use :rlink instead
+nnoremap r cw
 
 " As above, but without the file extension
 " nnoremap I cW<c-a>
