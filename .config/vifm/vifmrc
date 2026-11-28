@@ -567,8 +567,16 @@ endif
 nnoremap I cw<c-a>
 nnoremap cc cw<c-u>
 nnoremap A cw
-" Rename keeping the extension; shadows rl (use :rlink instead)
-nnoremap r cW
+" Rename with the cursor before the extension, like Double Commander: <f63>
+" is redefined for the current file and gs restores the selection :execute
+" resets.  Shadows rl (use :rlink instead).
+nmap r :if selected()
+     \ | execute 'nnoremap <lt>f63> gscw'
+     \ | elseif filetype('.', 1) == 'dir' || expand('%c:e') == ''
+     \ | execute 'nnoremap <lt>f63> cw'
+     \ | else
+     \ | execute 'nnoremap <lt>f63> cw<lt>c-u>.<lt>c-x>e<lt>c-a><lt>c-x>r'
+     \ | endif<cr><f63>
 
 " As above, but without the file extension
 " nnoremap I cW<c-a>
