@@ -12,6 +12,7 @@ setopt SHARE_HISTORY # Append each command to the history file at once and impor
 export FZF_CTRL_R_OPTS="--sort --exact --tiebreak=index"
 
 autosuggestions=/usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+autopair=/usr/share/zsh/plugins/zsh-autopair/autopair.zsh
 syntax=/usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
 # Vi mode
@@ -42,6 +43,7 @@ add-zsh-hook precmd vcs_info
 zstyle ':vcs_info:*' formats ' %F{yellow}%s%f(%F{red}%b%f)' # git(main)
 
 [[ -f $autosuggestions ]] && source $autosuggestions
+[[ -f $autopair ]] && source $autopair
 [[ -f $syntax ]] && source $syntax
 source ~/.local/src/gitstatus/gitstatus.prompt.zsh
 

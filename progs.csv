@@ -41,6 +41,7 @@ p,xclip,Clipboard utilities
 p,zsh,Shell
 p,zsh-autosuggestions,Fish-like autosuggestions for Zsh
 p,zsh-syntax-highlighting,Syntax highlighting for Zsh
+a,zsh-autopair-git,Auto-close and delete matching delimiters in Zsh
 p,spotify-launcher,Spotify client
 p,man-db,Manual pager
 p,fzf,Command-line fuzzy finder
